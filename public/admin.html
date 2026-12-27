@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard | DriveEase Control Center</title>
+  <meta name="robots" content="noindex,nofollow" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body class="bg-slate-100 text-slate-900 min-h-screen flex flex-col">
+  <header id="site-header"></header>
+
+  <main class="flex-1 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 w-full">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-7">
+      <div>
+        <p class="text-xs font-bold uppercase tracking-widest text-amber-600 mb-1">DriveEase Control Center</p>
+        <h1 class="font-display text-3xl font-extrabold text-slate-900">Admin Dashboard</h1>
+      </div>
+      <div class="flex flex-wrap gap-2">
+        <button data-tab="overview" class="admin-tab px-4 py-2 rounded-xl text-xs font-bold bg-slate-900 text-white transition">Overview</button>
+        <button data-tab="cars" class="admin-tab px-4 py-2 rounded-xl text-xs font-bold bg-white text-slate-600 border border-slate-200 hover:border-slate-400 transition">Cars</button>
+        <button data-tab="bookings" class="admin-tab px-4 py-2 rounded-xl text-xs font-bold bg-white text-slate-600 border border-slate-200 hover:border-slate-400 transition">Bookings</button>
+        <button data-tab="categories" class="admin-tab px-4 py-2 rounded-xl text-xs font-bold bg-white text-slate-600 border border-slate-200 hover:border-slate-400 transition">Categories</button>
+        <button data-tab="coupons" class="admin-tab px-4 py-2 rounded-xl text-xs font-bold bg-white text-slate-600 border border-slate-200 hover:border-slate-400 transition">Coupons</button>
+        <button data-tab="customers" class="admin-tab px-4 py-2 rounded-xl text-xs font-bold bg-white text-slate-600 border border-slate-200 hover:border-slate-400 transition">Customers</button>
+      </div>
+    </div>
+
+    <!-- OVERVIEW PANEL -->
+    <section id="panel-overview" class="admin-panel space-y-6">
+      <div id="kpi-grid" class="grid grid-cols-2 lg:grid-cols-4 gap-4"></div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="bg-white rounded-2xl border border-slate-200/80 p-6">
+          <h2 class="font-display font-bold text-slate-900 mb-4">Revenue by Category</h2>
+          <div class="h-64"><canvas id="chart-category-revenue"></canvas></div>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200/80 p-6">
+          <h2 class="font-display font-bold text-slate-900 mb-4">Booking Status Breakdown</h2>
+          <div class="h-64 flex items-center justify-center"><canvas id="chart-booking-status"></canvas></div>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-slate-200/80 p-6">
+        <h2 class="font-display font-bold text-slate-900 mb-4">Recent Bookings</h2>
+        <div id="recent-bookings-table" class="overflow-x-auto"></div>
+      </div>
+    </section>
+
+    <!-- CARS PANEL -->
+    <section id="panel-cars" class="admin-panel hidden space-y-6">
+      <div class="bg-white rounded-2xl border border-slate-200/80 p-6">
+        <div class="flex items-center justify-between mb-4">
+          <h2 id="car-form-title" class="font-display text-lg font-bold text-slate-900">Add New Car</h2>
+          <button id="cancel-edit-car" class="hidden text-xs font-semibold text-rose-600 hover:underline">Cancel Edit</button>
+        </div>
+        <form id="admin-car-form" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+          <input type="hidden" id="car-edit-id" />
+          <input type="text" id="car-name" required placeholder="Car Name (e.g. Porsche Macan)" class="px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm" />
+          <input type="text" id="car-brand" required placeholder="Brand (e.g. Porsche)" class="px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm" />
+          <input type="text" id="car-model" required placeholder="Model (e.g. Macan S)" class="px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm" />
+          <select id="car-category-id" required class="px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm bg-white"></select>
+          <input type="number" id="car-price" required min="500" placeholder="Price per day (INR)" class="px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm" />
+          <select id="car-fuel" required class="px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm bg-white">
+            <option value="Petrol">Petrol</option>
+            <option value="Diesel">Diesel</option>
+            <option value="Electric">Electric</option>
+            <option value="Hybrid">Hybrid</option>
+          </select>
+          <select id="car-transmission" required class="px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm bg-white">
+            <option value="Automatic">Automatic</option>
+            <option value="Manual">Manual</option>
+          </select>
+          <input type="number" id="car-seats" value="5" min="2" max="12" placeholder="Seats" class="px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm" />
+          <input type="number" id="car-year" value="2025" min="2015" max="2028" placeholder="Year" class="px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm" />
+          <input type="text" id="car-mileage" value="16 km/l" placeholder="Mileage / Range" class="px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm" />
+          <input type="text" id="car-location" value="Mumbai" placeholder="Location Hub" class="px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm" />
+          <input type="text" id="car-color" value="Obsidian Black" placeholder="Color" class="px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm" />
+          <input type="text" id="car-images" placeholder="Image URLs (comma-separated)" class="sm:col-span-2 px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm" />
+          <input type="text" id="car-features" placeholder="Features (comma-separated)" class="sm:col-span-2 px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm" />
+          <textarea id="car-description" rows="2" placeholder="Vehicle description..." class="sm:col-span-2 lg:col-span-4 px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm"></textarea>
+          <div class="sm:col-span-2 lg:col-span-4 flex flex-wrap items-center justify-between gap-4 pt-1">
+            <div class="flex items-center gap-5 text-sm">
+              <label class="flex items-center gap-2"><input type="checkbox" id="car-available" checked class="accent-emerald-500" /> Available</label>
+              <label class="flex items-center gap-2"><input type="checkbox" id="car-featured" class="accent-emerald-500" /> Featured on Home</label>
+            </div>
+            <button type="submit" id="car-submit-btn" class="px-6 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-sm transition">Save Car</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-slate-200/80 p-6 overflow-x-auto">
+        <h2 class="font-display text-lg font-bold text-slate-900 mb-4">Fleet Inventory</h2>
+        <div id="admin-cars-table"></div>
+      </div>
+    </section>
+
+    <!-- BOOKINGS PANEL -->
+    <section id="panel-bookings" class="admin-panel hidden">
+      <div class="bg-white rounded-2xl border border-slate-200/80 p-6 overflow-x-auto">
+        <h2 class="font-display text-lg font-bold text-slate-900 mb-4">Manage All Bookings</h2>
+        <div id="admin-bookings-table"></div>
+      </div>
+    </section>
+
+    <!-- CATEGORIES PANEL -->
+    <section id="panel-categories" class="admin-panel hidden space-y-6">
+      <div class="bg-white rounded-2xl border border-slate-200/80 p-6">
+        <h2 class="font-display text-lg font-bold text-slate-900 mb-4">Add Category</h2>
+        <form id="admin-category-form" class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <input type="text" id="cat-name" required placeholder="Category Name (e.g. Convertible)" class="px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm" />
+          <input type="text" id="cat-desc" placeholder="Short description" class="px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm" />
+          <button type="submit" class="px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-emerald-600 text-white text-sm font-bold transition">Add Category</button>
+        </form>
+      </div>
+      <div class="bg-white rounded-2xl border border-slate-200/80 p-6">
+        <div id="admin-categories-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      </div>
+    </section>
+
+    <!-- COUPONS PANEL -->
+    <section id="panel-coupons" class="admin-panel hidden space-y-6">
+      <div class="bg-white rounded-2xl border border-slate-200/80 p-6">
+        <h2 class="font-display text-lg font-bold text-slate-900 mb-4">Create Coupon / Discount Code</h2>
+        <form id="admin-coupon-form" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          <input type="text" id="cp-code" required placeholder="CODE (e.g. FESTIVE20)" class="px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm uppercase" />
+          <select id="cp-type" class="px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm bg-white">
+            <option value="percent">Percentage (%)</option>
+            <option value="flat">Flat Amount (₹)</option>
+          </select>
+          <input type="number" id="cp-value" required min="1" placeholder="Discount Value" class="px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm" />
+          <input type="number" id="cp-min" value="0" min="0" placeholder="Min Booking Amount (₹)" class="px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm" />
+          <input type="number" id="cp-max" placeholder="Max Discount Cap (₹)" class="px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm" />
+          <input type="date" id="cp-expires" class="px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm" />
+          <input type="text" id="cp-desc" placeholder="Description" class="px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm" />
+          <button type="submit" class="px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-sm transition">Create Coupon</button>
+        </form>
+      </div>
+      <div class="bg-white rounded-2xl border border-slate-200/80 p-6 overflow-x-auto">
+        <div id="admin-coupons-table"></div>
+      </div>
+    </section>
+
+    <!-- CUSTOMERS PANEL -->
+    <section id="panel-customers" class="admin-panel hidden">
+      <div class="bg-white rounded-2xl border border-slate-200/80 p-6 overflow-x-auto">
+        <h2 class="font-display text-lg font-bold text-slate-900 mb-4">Registered Customers</h2>
+        <div id="admin-customers-table"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/admin.js"></script>
+</body>
+</html>
