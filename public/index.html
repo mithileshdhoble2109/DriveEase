@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DriveEase | Premium Self-Drive &amp; Chauffeur Car Rental Booking</title>
+  <meta name="description" content="Rent luxury SUVs, sedans, hatchbacks &amp; electric vehicles with DriveEase. Enjoy transparent daily rates, coupon discounts, instant PDF invoices, and 24/7 WhatsApp support." />
+  <meta name="keywords" content="DriveEase, car rental booking, self drive car rental, luxury car rental India, chauffeur driven cars, EV car rental, rent SUV online" />
+  <link rel="canonical" href="https://driveease.vercel.app/" />
+  <meta property="og:title" content="DriveEase | Premium Modern Car Rental Booking" />
+  <meta property="og:description" content="Book verified luxury, SUV, sedan &amp; electric cars online in minutes with transparent pricing and instant PDF invoices." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="/assets/images/hero-suv.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="/css/styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "AutoRental",
+    "name": "DriveEase",
+    "description": "Premium self-drive and chauffeur-driven car rental platform offering SUVs, sedans, luxury cars, hatchbacks, and electric vehicles.",
+    "url": "https://driveease.vercel.app",
+    "priceRange": "₹2100 - ₹11200",
+    "areaServed": ["Mumbai", "Delhi NCR", "Bengaluru", "Pune", "Hyderabad", "Goa"]
+  }
+  </script>
+</head>
+<body class="bg-slate-50 text-slate-900">
+  <header id="site-header"></header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="relative min-h-[640px] flex items-center overflow-hidden bg-[#070C17]">
+      <img src="/assets/images/hero-suv.jpg" alt="DriveEase luxury matte black SUV at twilight"
+           class="absolute inset-0 w-full h-full object-cover object-center" />
+      <div class="hero-overlay absolute inset-0"></div>
+
+      <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 w-full">
+        <div class="max-w-2xl">
+          <div class="animate-fade-up inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/15 border border-emerald-400/35 text-emerald-300 text-xs font-semibold mb-6">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            Verified Fleet · Instant PDF Invoices · 24/7 Support
+          </div>
+          <h1 class="animate-fade-up animate-delay-1 font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white leading-[1.08] mb-5">
+            Drive Every Journey in <span class="text-emerald-400">Signature Comfort</span>
+          </h1>
+          <p class="animate-fade-up animate-delay-2 text-base sm:text-lg text-slate-300 leading-relaxed mb-8">
+            Book hand-inspected SUVs, executive sedans, and zero-emission EVs in seconds. Choose self-drive freedom or a professional chauffeur with transparent pricing.
+          </p>
+          <div class="animate-fade-up animate-delay-3 flex flex-wrap items-center gap-3.5">
+            <a href="/cars" class="px-6 py-3.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-sm transition shadow-xl shadow-emerald-500/25">
+              Explore Our Fleet →
+            </a>
+            <a href="/compare" class="px-6 py-3.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white font-semibold text-sm backdrop-blur-sm transition">
+              Compare Cars
+            </a>
+          </div>
+        </div>
+
+        <!-- Quick Search Bar -->
+        <form id="hero-search-form" class="animate-fade-up animate-delay-3 mt-12 glass-panel rounded-2xl p-4 sm:p-5 shadow-2xl max-w-5xl">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5 items-end">
+            <div class="lg:col-span-2">
+              <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1.5">Search Car or City</label>
+              <input type="text" id="hero-search-input" placeholder="e.g. BMW X5, Tesla, Mumbai..."
+                     class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 bg-white" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1.5">Category</label>
+              <select id="hero-category-select" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 bg-white">
+                <option value="all">All Categories</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1.5">Transmission</label>
+              <select id="hero-transmission-select" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 bg-white">
+                <option value="all">Any</option>
+                <option value="Automatic">Automatic</option>
+                <option value="Manual">Manual</option>
+              </select>
+            </div>
+            <button type="submit" class="w-full py-2.5 px-5 rounded-xl bg-slate-950 hover:bg-emerald-600 text-white font-semibold text-sm transition">
+              Search Fleet
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- Trust Metrics Strip -->
+    <section class="bg-white border-b border-slate-200/80">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+          <div>
+            <p class="font-display text-3xl font-extrabold text-slate-900">12,500+</p>
+            <p class="text-xs font-medium text-slate-500 mt-1">Happy Trips Completed</p>
+          </div>
+          <div>
+            <p class="font-display text-3xl font-extrabold text-emerald-600">4.9 / 5</p>
+            <p class="text-xs font-medium text-slate-500 mt-1">Verified Customer Rating</p>
+          </div>
+          <div>
+            <p class="font-display text-3xl font-extrabold text-slate-900">100%</p>
+            <p class="text-xs font-medium text-slate-500 mt-1">Transparent Pricing &amp; GST Invoice</p>
+          </div>
+          <div>
+            <p class="font-display text-3xl font-extrabold text-slate-900">24 / 7</p>
+            <p class="text-xs font-medium text-slate-500 mt-1">WhatsApp Roadside Support</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Browse by Category -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10 reveal">
+        <div>
+          <p class="text-xs font-bold uppercase tracking-widest text-emerald-600 mb-2">Curated Categories</p>
+          <h2 class="font-display text-3xl font-extrabold text-slate-900">Choose Your Driving Style</h2>
+        </div>
+        <a href="/cars" class="text-sm font-semibold text-slate-700 hover:text-emerald-600 transition">View all vehicles →</a>
+      </div>
+      <div id="category-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4"></div>
+    </section>
+
+    <!-- Featured Fleet -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10 reveal">
+        <div>
+          <p class="text-xs font-bold uppercase tracking-widest text-emerald-600 mb-2">Signature Fleet</p>
+          <h2 class="font-display text-3xl font-extrabold text-slate-900">Featured Vehicles</h2>
+        </div>
+        <a href="/cars" class="px-4 py-2 rounded-xl border border-slate-300 text-sm font-semibold text-slate-800 hover:border-emerald-500 hover:text-emerald-600 transition">
+          Browse All Cars
+        </a>
+      </div>
+      <div id="featured-cars-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div class="h-80 rounded-2xl skeleton"></div>
+        <div class="h-80 rounded-2xl skeleton"></div>
+        <div class="h-80 rounded-2xl skeleton"></div>
+      </div>
+    </section>
+
+    <!-- Active Coupons Banner -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 reveal">
+      <div class="relative overflow-hidden rounded-3xl bg-gradient-to-r from-[#070C17] via-slate-900 to-emerald-950 p-8 sm:p-12 border border-white/10">
+        <div class="max-w-2xl">
+          <span class="inline-block px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-xs font-bold mb-4">Limited-Time Rental Offers</span>
+          <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-white mb-3">Save Up to 15% on Your Next Drive</h2>
+          <p class="text-slate-300 text-sm sm:text-base mb-6">Apply any code right inside the booking calculator for instant price reduction before checkout.</p>
+          <div class="flex flex-wrap gap-3">
+            <span class="px-4 py-2 rounded-xl bg-white/10 border border-dashed border-emerald-400/60 text-emerald-300 font-mono text-sm font-bold">WELCOME10 <span class="font-sans text-xs text-slate-300 font-normal">· 10% off</span></span>
+            <span class="px-4 py-2 rounded-xl bg-white/10 border border-dashed border-emerald-400/60 text-emerald-300 font-mono text-sm font-bold">WEEKEND500 <span class="font-sans text-xs text-slate-300 font-normal">· Flat ₹500 off</span></span>
+            <span class="px-4 py-2 rounded-xl bg-white/10 border border-dashed border-emerald-400/60 text-emerald-300 font-mono text-sm font-bold">LUXURY15 <span class="font-sans text-xs text-slate-300 font-normal">· 15% off</span></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Why DriveEase -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 reveal">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <p class="text-xs font-bold uppercase tracking-widest text-emerald-600 mb-2">Why Choose DriveEase</p>
+        <h2 class="font-display text-3xl font-extrabold text-slate-900">Built for Seamless Mobility</h2>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="bg-white rounded-2xl border border-slate-200/80 p-7">
+          <div class="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center mb-5 font-bold text-lg">01</div>
+          <h3 class="font-display text-lg font-bold text-slate-900 mb-2">Instant Automatic Pricing</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">Select pickup and drop-off dates to see itemized rental cost, chauffeur option, coupon savings, and GST taxes instantly.</p>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200/80 p-7">
+          <div class="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center mb-5 font-bold text-lg">02</div>
+          <h3 class="font-display text-lg font-bold text-slate-900 mb-2">One-Click PDF Invoices</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">Every confirmed booking generates a downloadable, branded PDF invoice ready for personal records or corporate reimbursement.</p>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200/80 p-7">
+          <div class="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center mb-5 font-bold text-lg">03</div>
+          <h3 class="font-display text-lg font-bold text-slate-900 mb-2">Verified &amp; Sanitized Fleet</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">Zero hidden surprises. Every vehicle undergoes a 42-point inspection, interior sanitization, and real-time availability lock.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Blog Highlights -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 reveal">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+        <div>
+          <p class="text-xs font-bold uppercase tracking-widest text-emerald-600 mb-2">DriveEase Journal</p>
+          <h2 class="font-display text-3xl font-extrabold text-slate-900">Guides &amp; Rental Technology</h2>
+        </div>
+        <a href="/blog" class="text-sm font-semibold text-slate-700 hover:text-emerald-600 transition">Read all articles →</a>
+      </div>
+      <div id="home-blog-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6"></div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/home.js"></script>
+</body>
+</html>
