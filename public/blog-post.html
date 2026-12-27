@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Article | DriveEase Blog</title>
+  <meta name="description" content="Read technical car rental insights and travel comparisons on the DriveEase Blog." />
+  <meta name="keywords" content="car rental blog, DriveEase" />
+  <link rel="canonical" href="https://driveease.vercel.app/blog" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body class="bg-slate-50 text-slate-900 min-h-screen flex flex-col">
+  <header id="site-header"></header>
+
+  <main class="flex-1 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 w-full">
+    <nav class="text-xs font-medium text-slate-500 mb-6 flex items-center gap-2">
+      <a href="/" class="hover:text-emerald-600">Home</a>
+      <span>/</span>
+      <a href="/blog" class="hover:text-emerald-600">Blog</a>
+      <span>/</span>
+      <span id="post-breadcrumb" class="text-slate-900 font-semibold truncate">Loading...</span>
+    </nav>
+
+    <article id="post-container" class="bg-white rounded-3xl border border-slate-200/80 shadow-sm overflow-hidden">
+      <div class="h-72 sm:h-96 skeleton"></div>
+    </article>
+
+    <!-- CTA -->
+    <div class="mt-10 rounded-3xl bg-gradient-to-r from-[#070C17] to-emerald-950 p-8 text-white flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5">
+      <div>
+        <h2 class="font-display text-2xl font-extrabold mb-1">Ready for your next drive?</h2>
+        <p class="text-slate-300 text-sm">Browse verified SUVs, sedans, and EVs with instant PDF invoicing.</p>
+      </div>
+      <a href="/cars" class="px-6 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-sm transition shrink-0">Explore Fleet →</a>
+    </div>
+
+    <section class="mt-14">
+      <h2 class="font-display text-2xl font-bold text-slate-900 mb-6">More from DriveEase</h2>
+      <div id="related-posts" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/blog.js"></script>
+</body>
+</html>
