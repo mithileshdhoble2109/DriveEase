@@ -3,36 +3,25 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>My Bookings &amp; Wishlist | DriveEase</title>
-  <meta name="description" content="Manage your DriveEase car rental reservations, cancel upcoming bookings, download PDF invoices, and browse your saved wishlist." />
-  <meta name="robots" content="noindex,nofollow" />
+  <title>My Bookings | DriveEase</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="/css/styles.css" />
 </head>
-<body class="bg-slate-50 text-slate-900 min-h-screen flex flex-col">
+<body class="min-h-screen flex flex-col">
   <header id="site-header"></header>
 
-  <main class="flex-1 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 w-full">
+  <main class="flex-1 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 w-full">
     <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
       <div>
-        <p class="text-xs font-bold uppercase tracking-widest text-emerald-600 mb-1">Customer Dashboard</p>
-        <h1 class="font-display text-3xl font-extrabold text-slate-900">Welcome, <span id="user-name">Traveler</span></h1>
+        <p class="text-xs font-bold uppercase tracking-widest text-emerald-600 mb-1">My Dashboard</p>
+        <h1 class="font-display text-3xl font-extrabold text-slate-900">Booking History</h1>
       </div>
-      <div class="flex gap-2 bg-white border border-slate-200 rounded-xl p-1">
-        <button id="tab-bookings" class="px-4 py-2 rounded-lg text-sm font-semibold bg-slate-900 text-white transition">My Bookings</button>
-        <button id="tab-wishlist" class="px-4 py-2 rounded-lg text-sm font-semibold text-slate-600 hover:text-slate-900 transition">Wishlist</button>
-      </div>
+      <a href="/cars" class="px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-bold transition">+ Book Another Car</a>
     </div>
 
-    <section id="bookings-section" class="space-y-4">
-      <div id="bookings-list" class="space-y-4">
-        <div class="h-32 rounded-2xl skeleton"></div>
-      </div>
-    </section>
-
-    <section id="wishlist-section" class="hidden">
-      <div id="wishlist-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
-    </section>
+    <div id="bookings-list" class="space-y-4">
+      <p class="text-sm text-slate-500">Loading your bookings...</p>
+    </div>
   </main>
 
   <footer id="site-footer"></footer>

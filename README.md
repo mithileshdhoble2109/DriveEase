@@ -1,104 +1,89 @@
-# DriveEase — Premium Car Rental Booking Web App
+# DriveEase — Simple Car Rental Booking Web App
 
-A full-stack, modern, SEO-optimized **Car Rental Booking Web Application** built with **HTML, Tailwind CSS, vanilla JavaScript, Node.js (Express)**, and **Turso / SQLite (`@libsql/client`)**, architected for zero-friction **Vercel** deployment.
+A clean, modern, and beginner-friendly **Car Rental Booking Web Application** built with **HTML, Tailwind CSS, Vanilla JavaScript, Node.js, Express.js**, and **SQLite (`@libsql/client`)** with **Turso** support for **Vercel** deployment.
 
 ---
 
 ## Features
 
-### Customer Experience
-- **Authentication**: Register & sign in with name, email, 10-digit contact number, address, and **bcrypt**-hashed password (JWT stored in HTTP-only cookie + Bearer header).
-- **Browse & Search Fleet**: Search by brand, model, city, or category. Filter by **category, fuel type, transmission, max price/day, availability**, and sort order.
-- **Car Details & Booking**: Multi-image gallery, technical specs, features, live **booked-date indicators**, pickup/drop-off date picker, **Self-Drive vs Chauffeur-Driven** toggle, and server-verified automatic price calculation.
-- **Discount Coupons**: Built-in promo engine supporting percent and flat discounts (`WELCOME10`, `WEEKEND500`, `LUXURY15`).
-- **Customer Dashboard**: View booking history, cancel upcoming bookings, manage **Wishlist**, and download branded **PDF Booking Invoices** (`PDFKit`).
-- **Car Comparison**: Compare up to 3 vehicles side by side.
-- **Customer Reviews**: Read verified reviews and post star ratings.
-- **WhatsApp Support**: Floating 24/7 WhatsApp concierge button configured via `WHATSAPP_NUMBER`.
-
-### Admin Control Center (`/admin`)
-- **Revenue & Booking Analytics**: KPI cards and interactive **Chart.js** visualizations (Revenue by Category & Booking Status Breakdown).
-- **Fleet CRUD**: Add, edit, delete cars, manage images, daily prices, features, and toggle live availability.
-- **Categories CRUD**: Create and remove vehicle categories.
-- **Coupons & Discounts**: Create, pause/activate, and delete promo codes.
-- **Bookings Management**: Approve/confirm, complete, reject, or cancel bookings.
-- **Customers Directory**: View registered customer contact details, total bookings, and lifetime spend.
-
-### Technical SEO & Content
-- **Dynamic Meta Tags & Canonical URLs** on every page, with **server-side SEO injection** on `/cars/:slug` and `/blog/:slug`.
-- **Schema.org JSON-LD** (`AutoRental`, `Product`, `AggregateRating`, `BlogPosting`).
-- **Dynamic `/sitemap.xml`** and **`/robots.txt`** generated straight from the database.
-- **3 SEO-Friendly Technical Blogs** with custom editorial cover imagery:
-  1. *How Online Car Rental Systems Work: Architecture & Booking Flow*
-  2. *Self-Drive vs Chauffeur-Driven Cars: Which Should You Choose?*
-  3. *Technology Behind Modern Car Rental Platforms: Cloud, Edge & EVs*
+- **Home Page**: Modern navigation bar, hero section, featured cars, and simple footer with contact info.
+- **User Authentication**: Registration (name, email, 10-digit phone, password), login, logout, **bcrypt** password hashing, and **JWT** sessions.
+- **Car Listing**: View available cars with images, specs, daily price, search by name, and category filtering.
+- **Car Details & Booking**: Pick pickup and return dates with automatic total cost calculation and double-booking prevention.
+- **Booking Management**: View booking history, booking status (`Pending`, `Approved`, `Cancelled`, `Rejected`), and cancel bookings.
+- **Admin Dashboard**: Separate admin login (`/admin-login`), view total cars/customers/bookings, add/edit/delete cars, and approve or reject booking requests.
 
 ---
 
-## Default Credentials
+## Database Schema (3 Tables)
 
-| Role | Email | Password |
-| :--- | :--- | :--- |
-| **Admin** | `admin@gmail.com` | `Admin@123` |
-| **Demo Customer** | `rahul@example.com` | `Customer@123` |
-
-*(Automatically seeded on first startup.)*
+1. **`users`**: `id`, `name`, `email`, `phone`, `password_hash`, `role` (`customer` / `admin`), `created_at`
+2. **`cars`**: `id`, `name`, `category`, `fuel_type`, `transmission`, `seats`, `price_per_day`, `image_url`, `description`, `is_available`, `is_featured`, `created_at`
+3. **`bookings`**: `id`, `user_id` (FK), `car_id` (FK), `pickup_date`, `return_date`, `total_days`, `total_price`, `status`, `created_at`
 
 ---
 
-## Built-in Coupon Codes
+## Local Setup
 
-| Code | Offer | Min Booking |
-| :--- | :--- | :--- |
-| `WELCOME10` | 10% off (up to ₹2,000) | ₹1,500 |
-| `WEEKEND500` | Flat ₹500 off | ₹4,000 |
-| `LUXURY15` | 15% off (up to ₹4,500) | ₹10,000 |
+> **Prerequisite**: Node.js `>= 18.0.0`
 
----
-
-## Local Development
-
-> **Prerequisites**: Node.js `>= 18.0.0`
-
-```bash
-npm install
-cp .env.example .env
-npm run dev
-```
-
-Leave `TURSO_DATABASE_URL` empty in local `.env` to use a local SQLite database file (`./data/driveease.db`). Visit `http://localhost:3000`.
-
----
-
-## Deploying to Vercel with Turso (Persistent SQLite)
-
-1. **Create a Turso Database**:
+1. Install dependencies:
    ```bash
-   curl -sSfL https://get.tur.so/install.sh | sh
-   turso auth login
+   npm install
+   ```
+2. Create your environment file:
+   ```bash
+   cp .env.example .env
+   ```
+   Set a strong `JWT_SECRET` and your preferred `ADMIN_EMAIL` / `ADMIN_PASSWORD`. Leave `TURSO_DATABASE_URL` blank to use a local SQLite database (`./data/driveease.db`).
+3. Start the server:
+   ```bash
+   npm run dev
+   ```
+4. Open `http://localhost:3000`.
+   - Customer Login / Register: `/login`
+   - Admin Login: `/admin-login`
+   - Admin Dashboard: `/admin`
+
+---
+
+## Deploying to Vercel with Turso
+
+1. **Create a Turso database**:
+   ```bash
    turso db create driveease
    turso db show driveease --url
    turso db tokens create driveease
    ```
-2. **Import Project in Vercel**:
-   Push this repository to GitHub/GitLab and import it in [Vercel](https://vercel.com). Vercel automatically detects `vercel.json` and `api/index.js`.
-3. **Add Environment Variables in Vercel Project Settings**:
-   - `TURSO_DATABASE_URL` — your `libsql://...turso.io` URL
+2. **Import this repo into Vercel**. It automatically detects `vercel.json` and `api/index.js`.
+3. **Add Environment Variables in Vercel**:
+   - `TURSO_DATABASE_URL` — your `libsql://...` database URL
    - `TURSO_AUTH_TOKEN` — your Turso auth token
-   - `JWT_SECRET` — a strong random 64-character secret
-   - `SITE_URL` — your deployed URL (e.g. `https://your-app.vercel.app`)
-   - `WHATSAPP_NUMBER` — digits only with country code (e.g. `919876543210`)
+   - `JWT_SECRET` — a strong random string
+   - `ADMIN_EMAIL` — your admin email
+   - `ADMIN_PASSWORD` — your strong admin password
    - `NODE_ENV` — `production`
-4. **Deploy!** The database schema, default admin account, sample fleet, coupons, and 3 technical blogs initialize automatically on first request.
+4. **Deploy.** Tables and initial data are created automatically on first API request.
 
 ---
 
-## Post-Launch SEO Indexing Checklist
+## API Overview
 
-1. Set `SITE_URL` to your final custom domain or Vercel URL.
-2. Verify `https://<your-domain>/robots.txt` and `https://<your-domain>/sitemap.xml`.
-3. Submit `/sitemap.xml` in **Google Search Console** and **Bing Webmaster Tools**.
-4. Request indexing for `/`, `/cars`, `/blog`, and each blog article URL.
-5. Run PageSpeed Insights / Rich Results Test to verify `AutoRental`, `Product`, and `BlogPosting` schema markup.
-
-*(Note: While all technical SEO best practices are implemented for fast crawling and indexing, organic rankings depend on domain authority, competition, backlinks, and search engine algorithms—no ranking guarantees can be made.)*
+| Method | Endpoint | Description |
+| :--- | :--- | :--- |
+| `POST` | `/api/auth/register` | Register a new customer |
+| `POST` | `/api/auth/login` | Customer login |
+| `POST` | `/api/auth/admin-login` | Separate admin-only login |
+| `POST` | `/api/auth/logout` | Clear session cookie |
+| `GET` | `/api/auth/me` | Current logged-in user |
+| `GET` | `/api/cars` | List/search/filter available cars |
+| `GET` | `/api/cars/categories` | List distinct car categories |
+| `GET` | `/api/cars/:id` | Car details & booked date ranges |
+| `POST` | `/api/bookings` | Create booking (prevents overlaps) |
+| `GET` | `/api/bookings/my` | Customer booking history |
+| `PATCH` | `/api/bookings/:id/cancel` | Cancel own booking |
+| `GET` | `/api/admin/stats` | Total cars, customers & bookings |
+| `GET/POST` | `/api/admin/cars` | List or add cars (Admin) |
+| `PUT/DELETE` | `/api/admin/cars/:id` | Edit or delete car (Admin) |
+| `GET` | `/api/admin/bookings` | List all customer bookings (Admin) |
+| `PATCH` | `/api/admin/bookings/:id/status` | Approve or reject booking (Admin) |
