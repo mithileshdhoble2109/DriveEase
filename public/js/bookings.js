@@ -5,6 +5,10 @@ document.addEventListener('DOMContentLoaded', async () => {
     return;
   }
 
+  document.getElementById('profile-name').textContent = user.name || '—';
+  document.getElementById('profile-email').textContent = user.email || '—';
+  document.getElementById('profile-phone').textContent = user.phone || '—';
+
   const badgeColors = {
     Pending: 'bg-amber-50 text-amber-700 border-amber-200',
     Approved: 'bg-emerald-50 text-emerald-700 border-emerald-200',

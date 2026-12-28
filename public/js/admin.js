@@ -10,6 +10,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   const tabs = document.querySelectorAll('.admin-tab');
   const panelCars = document.getElementById('panel-cars');
   const panelBookings = document.getElementById('panel-bookings');
+  const panelCustomers = document.getElementById('panel-customers');
 
   tabs.forEach((btn) => {
     btn.addEventListener('click', () => {
@@ -22,7 +23,9 @@ document.addEventListener('DOMContentLoaded', async () => {
       });
       panelCars.classList.toggle('hidden', target !== 'cars');
       panelBookings.classList.toggle('hidden', target !== 'bookings');
+      panelCustomers.classList.toggle('hidden', target !== 'customers');
       if (target === 'bookings') loadBookings();
+      if (target === 'customers') loadCustomers();
     });
   });
 
@@ -222,6 +225,48 @@ document.addEventListener('DOMContentLoaded', async () => {
       DriveEase.showToast(err.message, 'error');
     }
   };
+
+  async function loadCustomers() {
+    const container = document.getElementById('customers-table');
+    try {
+      const { customers } = await DriveEase.api('/api/admin/customers');
+      if (!customers.length) {
+        container.innerHTML = '<p class="text-sm text-slate-400">No customers registered yet.</p>';
+        return;
+      }
+
+      container.innerHTML = `
+        <table class="w-full text-left text-sm min-w-[640px]">
+          <thead>
+            <tr class="border-b border-slate-200 text-xs uppercase text-slate-400">
+              <th class="py-2.5 pr-4">ID</th>
+              <th class="py-2.5 pr-4">Name</th>
+              <th class="py-2.5 pr-4">Email</th>
+              <th class="py-2.5 pr-4">Phone</th>
+              <th class="py-2.5 pr-4">Bookings</th>
+              <th class="py-2.5">Joined</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${customers
+              .map(
+                (c) => `
+                <tr class="border-b border-slate-100">
+                  <td class="py-3 pr-4 font-mono text-xs">#${c.id}</td>
+                  <td class="py-3 pr-4 font-semibold text-slate-900">${DriveEase.escapeHtml(c.name)}</td>
+                  <td class="py-3 pr-4 text-slate-600">${DriveEase.escapeHtml(c.email)}</td>
+                  <td class="py-3 pr-4 text-slate-600">${DriveEase.escapeHtml(c.phone)}</td>
+                  <td class="py-3 pr-4 font-bold text-emerald-600">${Number(c.total_bookings || 0)}</td>
+                  <td class="py-3 text-xs text-slate-500">${DriveEase.escapeHtml((c.created_at || '').slice(0, 10))}</td>
+                </tr>`
+              )
+              .join('')}
+          </tbody>
+        </table>`;
+    } catch (err) {
+      container.innerHTML = `<p class="text-sm text-rose-600">${DriveEase.escapeHtml(err.message)}</p>`;
+    }
+  }
 
   try {
     await loadStats();

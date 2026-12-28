@@ -6,12 +6,12 @@ A clean, modern, and beginner-friendly **Car Rental Booking Web Application** bu
 
 ## Features
 
-- **Home Page**: Modern navigation bar, hero section, featured cars, and simple footer with contact info.
+- **Home Page**: Modern navigation bar, hero section with car search, featured cars, how it works, about, and contact sections.
 - **User Authentication**: Registration (name, email, 10-digit phone, password), login, logout, **bcrypt** password hashing, and **JWT** sessions.
 - **Car Listing**: View available cars with images, specs, daily price, search by name, and category filtering.
 - **Car Details & Booking**: Pick pickup and return dates with automatic total cost calculation and double-booking prevention.
 - **Booking Management**: View booking history, booking status (`Pending`, `Approved`, `Cancelled`, `Rejected`), and cancel bookings.
-- **Admin Dashboard**: Separate admin login (`/admin-login`), view total cars/customers/bookings, add/edit/delete cars, and approve or reject booking requests.
+- **Admin Dashboard**: Separate admin login (`/admin-login`), view total cars/customers/bookings, view registered customers, add/edit/delete cars, and approve or reject booking requests.
 
 ---
 
@@ -83,6 +83,7 @@ A clean, modern, and beginner-friendly **Car Rental Booking Web Application** bu
 | `GET` | `/api/bookings/my` | Customer booking history |
 | `PATCH` | `/api/bookings/:id/cancel` | Cancel own booking |
 | `GET` | `/api/admin/stats` | Total cars, customers & bookings |
+| `GET` | `/api/admin/customers` | List registered customers (Admin) |
 | `GET/POST` | `/api/admin/cars` | List or add cars (Admin) |
 | `PUT/DELETE` | `/api/admin/cars/:id` | Edit or delete car (Admin) |
 | `GET` | `/api/admin/bookings` | List all customer bookings (Admin) |

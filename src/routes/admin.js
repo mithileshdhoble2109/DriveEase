@@ -28,6 +28,25 @@ router.get('/stats', async (_req, res) => {
   }
 });
 
+// GET /api/admin/customers
+router.get('/customers', async (_req, res) => {
+  try {
+    const customers = await query(
+      `SELECT u.id, u.name, u.email, u.phone, u.created_at,
+              COUNT(b.id) AS total_bookings
+       FROM users u
+       LEFT JOIN bookings b ON b.user_id = u.id
+       WHERE u.role = 'customer'
+       GROUP BY u.id
+       ORDER BY u.created_at DESC`
+    );
+    res.json({ customers });
+  } catch (err) {
+    console.error('Admin customers error:', err);
+    res.status(500).json({ error: 'Failed to load customers.' });
+  }
+});
+
 // GET /api/admin/cars
 router.get('/cars', async (_req, res) => {
   try {

@@ -4,6 +4,11 @@ document.addEventListener('DOMContentLoaded', async () => {
   const searchInput = document.getElementById('search-input');
   const categorySelect = document.getElementById('category-select');
   const grid = document.getElementById('cars-grid');
+  const initialParams = new URLSearchParams(window.location.search);
+
+  if (initialParams.get('search')) {
+    searchInput.value = initialParams.get('search');
+  }
 
   // Load categories
   try {
@@ -14,6 +19,9 @@ document.addEventListener('DOMContentLoaded', async () => {
       opt.textContent = cat;
       categorySelect.appendChild(opt);
     });
+    if (initialParams.get('category')) {
+      categorySelect.value = initialParams.get('category');
+    }
   } catch (_e) {
     // ignore
   }

@@ -16,9 +16,10 @@
         <p class="text-xs font-bold uppercase tracking-widest text-emerald-600 mb-1">Management</p>
         <h1 class="font-display text-3xl font-extrabold text-slate-900">Admin Dashboard</h1>
       </div>
-      <div class="flex gap-2">
+      <div class="flex flex-wrap gap-2">
         <button data-tab="cars" class="admin-tab px-4 py-2 rounded-xl text-xs font-bold bg-slate-900 text-white">Manage Cars</button>
         <button data-tab="bookings" class="admin-tab px-4 py-2 rounded-xl text-xs font-bold bg-white border border-slate-200 text-slate-600">Manage Bookings</button>
+        <button data-tab="customers" class="admin-tab px-4 py-2 rounded-xl text-xs font-bold bg-white border border-slate-200 text-slate-600">Customers</button>
       </div>
     </div>
 
@@ -82,6 +83,14 @@
       <div class="bg-white rounded-2xl border border-slate-200/80 p-6 overflow-x-auto">
         <h2 class="font-display text-lg font-bold text-slate-900 mb-4">Customer Booking Requests</h2>
         <div id="bookings-table"></div>
+      </div>
+    </section>
+
+    <!-- Customers Panel -->
+    <section id="panel-customers" class="hidden">
+      <div class="bg-white rounded-2xl border border-slate-200/80 p-6 overflow-x-auto">
+        <h2 class="font-display text-lg font-bold text-slate-900 mb-4">Registered Customers</h2>
+        <div id="customers-table"></div>
       </div>
     </section>
   </main>

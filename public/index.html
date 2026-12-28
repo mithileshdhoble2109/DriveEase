@@ -26,9 +26,23 @@
           <h1 class="font-display text-4xl sm:text-5xl font-extrabold text-white leading-tight mb-4">
             Find &amp; Book Your Next Car in Minutes
           </h1>
-          <p class="text-slate-300 text-base sm:text-lg leading-relaxed mb-8">
+          <p class="text-slate-300 text-base sm:text-lg leading-relaxed mb-7">
             Choose from well-maintained SUVs, sedans, hatchbacks, and electric vehicles at honest daily rates with zero hidden hassle.
           </p>
+
+          <!-- Hero Car Search -->
+          <form id="hero-search-form" class="bg-white/95 backdrop-blur-md p-2.5 rounded-2xl shadow-2xl flex flex-col sm:flex-row gap-2 mb-6">
+            <input type="text" id="hero-search-input" placeholder="Search by car name (e.g. BMW, Tesla)..."
+                   class="flex-1 px-3.5 py-2.5 rounded-xl text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500 bg-slate-50" />
+            <select id="hero-category-select"
+                    class="px-3.5 py-2.5 rounded-xl text-sm text-slate-700 bg-slate-50 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+              <option value="all">All Categories</option>
+            </select>
+            <button type="submit" class="px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-sm transition shrink-0">
+              Search Cars
+            </button>
+          </form>
+
           <div class="flex flex-wrap gap-3">
             <a href="/cars" class="px-6 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-sm transition shadow-lg">
               Browse Cars →
@@ -77,6 +91,36 @@
             <div class="w-10 h-10 mx-auto mb-3 rounded-xl bg-emerald-500/15 text-emerald-600 font-bold flex items-center justify-center">3</div>
             <h3 class="font-display font-bold text-slate-900 mb-1">Confirm &amp; Drive</h3>
             <p class="text-sm text-slate-600">Submit your booking and track its status in your dashboard.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- About & Contact Section -->
+    <section id="about" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <div class="bg-white rounded-2xl border border-slate-200/80 p-8 shadow-sm">
+          <p class="text-xs font-bold uppercase tracking-widest text-emerald-600 mb-2">About DriveEase</p>
+          <h2 class="font-display text-2xl font-extrabold text-slate-900 mb-3">Built for Effortless Travel</h2>
+          <p class="text-sm text-slate-600 leading-relaxed mb-4">
+            DriveEase makes self-drive car rentals straightforward with transparent daily rates, well-serviced vehicles, and real-time availability checks so you never run into double-booked dates.
+          </p>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Whether you need a compact city hatchback, a business sedan, an electric vehicle, or a 7-seater family SUV, you can reserve your car online in minutes.
+          </p>
+        </div>
+
+        <div id="contact" class="bg-[#070C17] text-white rounded-2xl p-8 shadow-sm flex flex-col justify-between">
+          <div>
+            <p class="text-xs font-bold uppercase tracking-widest text-emerald-400 mb-2">Contact Us</p>
+            <h2 class="font-display text-2xl font-extrabold mb-3">Need Help With a Booking?</h2>
+            <p class="text-sm text-slate-300 leading-relaxed mb-6">
+              Our support team is available daily from 8:00 AM to 10:00 PM IST for pickup assistance, schedule changes, and fleet inquiries.
+            </p>
+          </div>
+          <div class="space-y-2.5 text-sm">
+            <p class="text-slate-200"><span class="text-slate-400">Email:</span> support@driveease.com</p>
+            <p class="text-slate-200"><span class="text-slate-400">Phone:</span> +91 98765 43210</p>
+            <p class="text-slate-200"><span class="text-slate-400">Location:</span> Bandra Kurla Complex, Mumbai, India</p>
           </div>
         </div>
       </div>
